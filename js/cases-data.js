@@ -7,6 +7,10 @@ window.BRAND_MATCHING_DATA = {
     {
       "id": "test",
       "label": "성향 테스트"
+    },
+    {
+      "id": "custom-9e14f245",
+      "label": "퀴즈 챌린지"
     }
   ],
   "cases": [
@@ -117,6 +121,33 @@ window.BRAND_MATCHING_DATA = {
       "exhibition": "2026 SMART LIFE WEEK",
       "service": "내 업무 유형 알아보기",
       "url": "https://www.figma.com/proto/CEimbYYQv17mBa06UpfHBW/?node-id=106-933&scaling=scale-down"
+    },
+    {
+      "id": "case-86a98f6521",
+      "thumbnail": "assets/uploads/case-90598f0b8a4a.jpg",
+      "date": "2026-08",
+      "category": "matching",
+      "exhibition": "2026 공간디자인페어",
+      "service": "브랜드 페어링",
+      "url": "https://www.figma.com/proto/I4dYXGi1MEUZZGhaCj36N2/%EA%B3%B5%EA%B0%84%EB%94%94%EC%9E%90%EC%9D%B8%ED%8E%98%EC%96%B4?node-id=1-26&viewport=117%2C322%2C0.12&t=pz1ZQRA4AGYKppCl-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+    },
+    {
+      "id": "case-45b3309d58",
+      "thumbnail": "assets/uploads/case-c0e07e3de804.jpg",
+      "date": "2026-08",
+      "category": "custom-9e14f245",
+      "exhibition": "2026 코리아빌드",
+      "service": "호반 퀴즈 챌린지",
+      "url": "https://www.figma.com/proto/emWnnQfeXZaxkYpuTvBEAf/%ED%98%B8%EB%B0%98%EA%B1%B4%EC%84%A4-%ED%80%B4%EC%A6%88-%EC%B1%8C%EB%A6%B0%EC%A7%80?node-id=13-7&viewport=-1145%2C226%2C0.5&t=8pUTlypIIRZ7ABmz-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+    },
+    {
+      "id": "case-f560b3b5e5",
+      "thumbnail": "assets/uploads/case-7d6ec7c159ea.jpg",
+      "date": "2026-08",
+      "category": "matching",
+      "exhibition": "2026 코리아빌드위크",
+      "service": "내가 찾는 업체 어디 GO?",
+      "url": "https://www.figma.com/proto/nIecjKrckLK4CRo3PclSR3/%EC%BD%94%EB%B9%8C-2026?node-id=106-50&viewport=14%2C846%2C0.25&t=w7uHoWdmK38Xb00J-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
     }
   ]
 };
