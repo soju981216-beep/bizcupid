@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brand Matching · 사례 관리</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a href="index.html" class="admin-brand"><img src="assets/logo.svg" alt="Brand Matching"></a>
+    <div><strong>제작 사례 관리</strong><span>로컬 관리자</span></div>
+    <a class="view-site" href="index.html#showcase" target="_blank">사이트 보기</a>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-intro">
+      <p>SHOWCASE MANAGER</p>
+      <h1>새 제작 사례를 등록하세요.</h1>
+      <span>저장한 사례는 메인페이지 목록과 유형 필터에 바로 반영됩니다.</span>
+      <div class="ftp-export-tools">
+        <button id="ftp-export-button" type="button"><span aria-hidden="true">↓</span> FTP 업로드용 파일 만들기</button>
+        <small id="ftp-export-message" role="status">사례 데이터와 업로드 썸네일을 ZIP으로 만듭니다.</small>
+      </div>
+    </section>
+
+    <div id="server-notice" class="server-notice" hidden>
+      관리자 저장 기능을 사용하려면 폴더의 <b>관리자페이지-실행.bat</b>을 실행해주세요.
+    </div>
+
+    <div class="admin-layout">
+      <section class="form-panel">
+        <div class="panel-heading"><h2 id="form-title">사례 등록</h2><button id="cancel-edit" class="text-button" type="button" hidden>수정 취소</button></div>
+        <form id="case-form">
+          <input id="edit-id" type="hidden">
+
+          <div class="field image-field">
+            <span>리스트 썸네일 <b>*</b></span>
+            <input id="thumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <div id="crop-stage" class="upload-box crop-stage empty" role="button" tabindex="0" aria-label="썸네일 이미지 선택 또는 크롭 위치 조정">
+              <img id="thumbnail-preview" alt="썸네일 크롭 미리보기" draggable="false" hidden>
+              <span id="upload-placeholder"><b>이미지 선택</b><small>PNG, JPG, WEBP · 최대 8MB</small></span>
+              <span id="crop-guide" class="crop-guide" hidden>드래그하여 표시 영역을 조정하세요</span>
+            </div>
+            <div id="crop-controls" class="crop-controls" hidden>
+              <button id="choose-image" type="button">이미지 변경</button>
+              <label><span>크기</span><input id="crop-zoom" type="range" min="1" max="3" value="1" step="0.01"></label>
+              <button id="reset-crop" type="button">초기화</button>
+            </div>
+            <small class="crop-ratio-note">메인 리스트에 표시되는 실제 썸네일 비율입니다.</small>
+          </div>
+
+          <div class="field-row">
+            <label class="field"><span>작업 날짜 <b>*</b></span><input id="work-date" type="month" required></label>
+            <label class="field"><span>유형 태그 <b>*</b></span><select id="category" required></select></label>
+          </div>
+
+          <label id="new-tag-field" class="field" hidden><span>새 유형 이름 <b>*</b></span><input id="new-tag" type="text" maxlength="30" placeholder="예: 현장 이벤트"></label>
+          <label class="field"><span>전시회 이름 <b>*</b></span><input id="exhibition" type="text" maxlength="80" required placeholder="예: 2026 서울건축박람회"></label>
+          <label class="field"><span>서비스 명칭 <b>*</b></span><input id="service" type="text" maxlength="100" required placeholder="예: 나만의 기업 찾기"></label>
+          <label class="field"><span>사례 연결 링크</span><input id="case-url" type="url" placeholder="https://..."></label>
+
+          <p id="form-message" class="form-message" role="status"></p>
+          <button id="submit-button" class="submit-button" type="submit">사례 등록하기</button>
+        </form>
+      </section>
+
+      <section class="list-panel">
+        <div class="panel-heading"><h2>등록된 사례</h2><span id="case-count"></span></div>
+        <div class="tag-manager">
+          <div><h3>유형 관리</h3><small>직접 만든 유형은 사용 중인 사례가 없을 때 삭제할 수 있습니다.</small></div>
+          <div id="admin-tag-list" class="admin-tag-list"></div>
+        </div>
+        <div id="admin-case-list" class="admin-case-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/cases-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

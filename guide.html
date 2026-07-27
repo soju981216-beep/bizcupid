@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="태블릿 설문 제작을 위한 화면 흐름과 공통 컴포넌트 가이드">
+  <title>제작 가이드 | Brand Matching</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Brand Matching 홈"><img src="assets/logo.svg" alt="Brand Matching"></a>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
+      <a href="index.html#about">서비스 소개</a><a href="index.html#showcase">제작 사례</a><a class="active" href="guide.html">제작 가이드</a>
+    </nav>
+    <a class="contact-button" href="mailto:hello@example.com">문의하기</a>
+  </header>
+
+  <main class="guide-main">
+    <section class="guide-hero">
+      <p class="guide-kicker">BRAND MATCHING · TABLET SURVEY</p>
+      <h1>Tablet Survey Wireframe Template</h1>
+      <p>태블릿 설문 제작을 위한 가로형 와이어프레임 가이드 문서</p>
+    </section>
+
+    <div class="guide-tabs" role="tablist" aria-label="제작 가이드 보기">
+      <button type="button" role="tab" aria-selected="true" aria-controls="flow-panel" id="flow-tab" data-guide-tab="flow">화면 플로우</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="components-panel" id="components-tab" data-guide-tab="components">공통 컴포넌트</button>
+    </div>
+
+    <section id="flow-panel" class="guide-panel" role="tabpanel" aria-labelledby="flow-tab">
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 1</span><h2>메인화면</h2></div>
+        <div class="variant-tabs" role="group" aria-label="메인화면 레이아웃"><button class="active" type="button" data-layout="vertical">상하 레이아웃</button><button type="button" data-layout="horizontal">좌우 레이아웃</button></div>
+        <div class="device-frame layout-demo vertical" id="layout-demo">
+          <div class="demo-visual"><div class="image-placeholder"><span></span></div></div>
+          <div class="demo-copy"><div><h3>당신에게 맞는 제품을 찾아드립니다</h3><p>간단한 질문에 답변하시면 맞춤형 추천 결과를 받아보실 수 있습니다</p></div><button type="button" class="primary-action">설문 시작하기</button></div>
+        </div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>서비스의 첫 진입 화면입니다. 큰 비주얼 이미지로 사용자의 관심을 끌고, 간단한 서비스 설명과 함께 설문 시작 버튼을 배치합니다. 홈 버튼은 이 화면에서는 표시하지 않습니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 2</span><h2>홈으로 돌아가기 팝업</h2></div>
+        <div class="device-frame modal-stage" id="modal-stage">
+          <button class="reopen-modal" type="button" hidden>팝업 다시 보기</button>
+          <div class="modal-card" role="dialog" aria-modal="false" aria-labelledby="modal-title"><h3 id="modal-title">홈으로 돌아가시겠습니까?</h3><p>진행 중인 응답은 저장되지 않을 수 있습니다.</p><div><button class="secondary-action modal-close" type="button">취소</button><button class="primary-action modal-confirm" type="button">확인</button></div></div>
+        </div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>설문 진행 중 홈 버튼을 눌렀을 때 표시되는 확인 팝업입니다. 취소와 확인 버튼으로 사용자의 최종 의사를 확인합니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 3</span><h2>개인정보 수집화면</h2></div>
+        <div class="variant-tabs collect-tabs" role="group" aria-label="개인정보 수집 방식"><button class="active" type="button" data-collect="phone">핸드폰 번호</button><button type="button" data-collect="qr">바코드 인식</button><button type="button" data-collect="visit">방문 유형</button></div>
+        <div class="device-frame survey-device">
+          <div class="device-top"><button type="button" aria-label="홈">⌂</button><div class="mini-progress"><span></span></div></div>
+          <div class="collect-content" id="collect-content"></div>
+        </div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>설문 시작 전 필수 정보를 수집하는 화면입니다. 핸드폰 번호 입력, QR 바코드 스캔, 방문 유형 선택을 각각 별도 화면으로 구성할 수 있습니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 4</span><h2>선택지 입력 화면</h2></div>
+        <div class="variant-tabs option-count-tabs" role="group" aria-label="선택지 개수"><button type="button" data-count="2">2개</button><button type="button" data-count="3">3개</button><button class="active" type="button" data-count="4">4개</button><button type="button" data-count="6">6개</button><button type="button" data-count="8">8개</button></div>
+        <div class="device-frame survey-device"><div class="device-top"><button type="button" aria-label="홈">⌂</button><div class="mini-progress"><span style="width:35%"></span></div></div><div class="question-copy"><h3>어떤 분야에 관심이 있으신가요?</h3><p>관심 분야를 선택해주세요</p></div><div class="option-grid" id="option-grid"></div></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>질문과 선택지 카드를 배치하는 기본 화면입니다. 2개, 3개, 4개, 6개, 8개 레이아웃에 맞춰 그리드가 자동 조정되며, 카드를 누르면 선택 상태가 표시됩니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 5</span><h2>다중 문항 화면</h2></div>
+        <div class="variant-tabs indicator-tabs" role="group" aria-label="진행 인디케이터"><button class="active" type="button" data-indicator="bar">바 인디케이터</button><button type="button" data-indicator="circle">원형 인디케이터</button></div>
+        <div class="device-frame survey-device"><div class="device-top"><button type="button" aria-label="홈">⌂</button><div id="question-indicator"></div></div><div class="question-copy"><h3>선호하는 디자인 스타일은?</h3><p>가장 마음에 드는 스타일을 선택해주세요</p></div><div class="style-grid" id="style-grid"><button type="button">모던</button><button type="button">미니멀</button><button type="button">빈티지</button><button type="button">내추럴</button><button type="button">클래식</button><button type="button">북유럽</button></div></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>여러 질문을 순차적으로 진행하는 화면입니다. 바 또는 원형 인디케이터를 선택해 전체 진행 상황을 명확하게 보여줍니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 6</span><h2>문항 로직 트리 화면</h2></div>
+        <div class="device-frame logic-device"><h3>설문 로직 트리 구조</h3><div class="logic-tree"><div class="logic-node root"><b>Q1. 관심 분야</b><small>가구/가전 선택 시</small></div><div class="tree-line"></div><div class="logic-branches"><div><div class="logic-node"><b>Q2-A. 예산</b><small>100만원 이상</small></div><div class="logic-node result"><b>Result</b><small>프리미엄 브랜드</small></div></div><div><div class="logic-node"><b>Q2-B. 예산</b><small>100만원 미만</small></div><div class="logic-node result"><b>Result</b><small>가성비 브랜드</small></div></div></div></div><div class="logic-copy"><b>분기 로직 설명</b><p>• 사용자 선택에 따라 다음 질문이 동적으로 변경됩니다<br>• 점수 기반 알고리즘으로 최종 추천 결과를 산출합니다<br>• 최소 2문항, 최대 8문항까지 설정 가능합니다</p></div></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>사용자의 선택에 따라 다음 질문이나 결과 타입으로 이어지는 흐름을 트리 구조로 표현한 기획·개발 참고 화면입니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 7</span><h2>분석중 화면</h2></div>
+        <div class="variant-tabs analysis-tabs" role="group" aria-label="분석 진행 표시"><button class="active" type="button" data-analysis="bar">바 프로그레스</button><button type="button" data-analysis="circle">원형 프로그레스</button></div>
+        <div class="device-frame analysis-device"><div class="printer-icon">▤</div><div id="analysis-progress"></div><h3>응답을 분석하고 있습니다</h3><p>결과지가 프린트되는 중입니다</p></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>설문 완료 후 응답을 분석하고 결과를 프린트하는 동안 표시되는 로딩 화면입니다. 진행률은 1%부터 100%까지 자동으로 반복됩니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block">
+        <div class="screen-heading"><span>Screen 8</span><h2>분석 완료 화면</h2></div>
+        <div class="device-frame complete-device"><div class="complete-check">✓</div><h3>분석이 완료되었습니다</h3><p>결과지를 확인해주세요</p><small><b id="home-countdown">5</b>초 후 홈 화면으로 이동합니다</small><button class="primary-action" type="button" id="home-now">홈으로 이동</button></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>체크 아이콘과 완료 메시지를 표시하고, 일정 시간 후 자동으로 홈 화면으로 이동하거나 사용자가 직접 버튼을 눌러 이동할 수 있습니다.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+      </article>
+
+      <article class="screen-block result-block">
+        <div class="screen-heading"><span>Screen 9</span><h2>결과 출력 용지</h2></div>
+        <div class="device-frame receipt-stage"><div class="receipt"><div class="receipt-logo">LOGO</div><h4>2025 리빙페어</h4><h3>맞춤 추천 결과</h3><dl><div><dt>성함</dt><dd>홍길동</dd></div><div><dt>소속</dt><dd>메쎄이상</dd></div><div><dt>일시</dt><dd>2025년 4월 29일</dd></div><div><dt>장소</dt><dd>서울 코엑스 Hall A</dd></div></dl><div class="receipt-card"><b>B-32 · 가구/가전</b><strong>클레이몽드</strong><p>첨단 설비를 이용한 평판 소재 가공 전문 업체입니다.</p></div><div class="receipt-card"><b>B-50 · 가구/가전</b><strong>식스인치 코리아</strong><p>자유로운 형태와 내구성을 갖춘 가구를 제작합니다.</p></div><div class="receipt-qr">QR</div><small>부스 체험 후 도장을 받아가세요</small></div></div>
+        <div class="guide-note"><h3>화면 구성 안내</h3><p>A4 세로 용지 기준 결과물입니다. 사용자 정보, 추천 브랜드 카드, 부스 번호와 QR 안내를 한 장에 구성합니다.</p></div>
+      </article>
+    </section>
+
+    <section id="components-panel" class="guide-panel" role="tabpanel" aria-labelledby="components-tab" hidden>
+      <div class="component-intro"><h2>공통 컴포넌트 가이드</h2><p>설문 화면에서 사용되는 재사용 가능한 UI 컴포넌트 모음</p></div>
+      <section class="component-section"><h3>Buttons</h3><div class="component-grid five"><div><b>Home Button</b><button class="round-button" type="button">⌂</button><small>좌측 상단 배치</small></div><div><b>Back Button</b><button class="round-button black" type="button">‹</button><small>이전 페이지 이동</small></div><div><b>Primary Button</b><button class="primary-action" type="button">다음</button><small>주요 액션용</small></div><div><b>Secondary Button</b><button class="secondary-action" type="button">취소</button><small>보조 액션용</small></div><div><b>Disabled Button</b><button class="disabled-action" type="button" disabled>비활성</button><small>선택 전 상태</small></div></div></section>
+      <section class="component-section"><h3>Form Elements</h3><div class="component-grid three"><div><b>Input Field</b><input type="text" placeholder="텍스트 입력"><small>텍스트 입력</small></div><div><b>QR Scan Box</b><div class="qr-box">QR SCAN</div><small>바코드 스캔 영역</small></div><div><b>Checkbox</b><label class="checkbox-demo"><input type="checkbox"> 선택</label><small>미선택 / 선택</small></div></div></section>
+      <section class="component-section"><h3>Selection Cards</h3><div class="component-grid two"><div><b>Radio Card</b><label class="radio-card"><input type="radio" name="demo-radio"> 미선택 카드</label><label class="radio-card"><input type="radio" name="demo-radio" checked> 선택 카드</label><small>미선택 / 선택</small></div><div><b>Option Card</b><div class="option-card-demo"><button type="button">—</button><button class="selected" type="button">—</button></div><small>미선택 / 선택</small></div></div></section>
+      <section class="component-section"><h3>Progress Indicators</h3><div class="component-grid two progress-spec"><div><b>페이지 인디케이터</b><div class="spec-bar"><span></span></div><small>프로그레스 바 + 카운터</small></div><div><b>원형 프로그레스</b><div class="spec-ring"><span id="component-progress">0%</span></div><small>로딩 및 진행률 애니메이션</small></div></div></section>
+      <section class="component-section"><h3>Modal & Special Components</h3><div class="component-grid three"><div><b>Modal Popup</b><div class="mini-modal"><i></i><i></i><div><button></button><button></button></div></div><small>중앙 모달</small></div><div><b>Logic Tree Node</b><div class="mini-nodes"><span>Q1</span><span>Result</span></div><small>로직 트리용</small></div><div><b>Image Placeholder</b><div class="image-placeholder small"><span></span></div><small>이미지 영역</small></div></div></section>
+    </section>
+  </main>
+
+  <footer class="guide-footer"><a href="index.html">← Brand Matching 메인으로</a><p>LOCAL GUIDE · 화면 구성과 인터랙션 확인용</p></footer>
+  <script src="js/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전시 관람객과 브랜드를 연결하는 브랜드 매칭 서비스">
+  <title>Brand Matching</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="맨 위로 이동"><img src="assets/logo.svg" alt="Brand Matching"></a>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
+      <a href="#about">서비스 소개</a><a href="#showcase">제작 사례</a><a href="guide.html">제작 가이드</a>
+    </nav>
+    <a class="contact-button" href="mailto:hello@example.com">문의하기</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual">
+        <img class="hero-tablet" src="assets/hero-tablet.png" alt="태블릿에서 실행 중인 브랜드 매칭 설문">
+        <img class="cherub" src="assets/cherub.png" alt="" aria-hidden="true">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">EXHIBITION EXPERIENCE SOLUTION</p>
+        <h1 id="hero-title">관람객과 브랜드를 연결하는<br>브랜드 매칭 서비스</h1>
+        <p>관람객 설문, 브랜드 추천, 결과 리포트까지<br><em>태블릿 하나로 완성하세요.</em></p>
+      </div>
+      <div class="heart-art" aria-hidden="true">
+        <div class="heart-outline">♡</div><img src="assets/arrow.png" alt=""><img class="heart" src="assets/heart.png" alt="">
+      </div>
+    </section>
+
+    <section id="about" class="about section-rule">
+      <div class="about-intro">
+        <h2>About</h2>
+        <div><h3>딱딱하기만 한 전시를 <em>참여형 경험</em>으로 바꿔보세요!</h3><p>단순한 관람을 넘어 데이터 기반 브랜드 매칭 서비스로<br>전시 참가 업체를 큐레이션하고, 꼭 맞는 브랜드를 연결합니다.</p></div>
+      </div>
+      <ol class="steps">
+        <li><b>STEP 01</b><strong>관람객 참여</strong><span>태블릿으로 취향과 관심사를 간단히 응답</span></li>
+        <li><b>STEP 02</b><strong>브랜드 매칭</strong><span>응답 결과를 바탕으로 맞춤 브랜드 부스 추천</span></li>
+        <li><b>STEP 03</b><strong>데이터 리포트</strong><span>관람 패턴과 매칭 성과를 데이터 리포트로 한눈에</span></li>
+      </ol>
+    </section>
+
+    <section id="points" class="points section-rule">
+      <h2>Point</h2>
+      <div class="point-grid">
+        <article><span class="point-number">01</span><h3>참여율을 높이는<br><em>체험형 설문</em></h3><p>단순 관람을 넘어 직접 참여하는 재미있는 설문으로 관람객의 전시 참여를 극대화합니다.</p></article>
+        <article><span class="point-number">02</span><h3>브랜드와 관람객의 자연스러운<br><em>연결</em></h3><p>매칭 로직으로 관람객 취향에 맞는 브랜드를 추천해 만족도와 현장 전환율을 함께 높입니다.</p></article>
+        <article><span class="point-number">03</span><h3>관람객 관심사<br><em>데이터 수집</em></h3><p>누가 무엇에 관심을 가지는지 실시간으로 수집해 다음 전시 기획에 활용할 인사이트를 제공합니다.</p></article>
+      </div>
+    </section>
+
+    <section id="showcase" class="showcase">
+      <div class="showcase-heading"><h2>Showcase</h2><p>다양한 전시 현장에서 활용된 <em>브랜드 매칭 이벤트</em> 사례를 확인해보세요.</p></div>
+      <div class="showcase-tools">
+        <div class="filters" role="group" aria-label="사례 필터">
+          <button class="active" type="button" data-filter="all" aria-pressed="true">전체</button>
+        </div>
+        <div class="sort-row">
+          <div id="list-total" class="list-total" aria-live="polite"><span class="list-icon" aria-hidden="true"></span><span>총 <strong id="case-total">0</strong>개</span></div>
+          <label class="sort-label"><span class="sr-only">정렬</span><select id="sort"><option value="latest">최신순</option><option value="oldest">오래된순</option></select></label>
+        </div>
+      </div>
+      <div id="card-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-content">FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER ·</div><div class="marquee-content">FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER · FIND YOUR PERFECT PARTNER ·</div></div></div>
+    <p>© COPYRIGHT. 2026 MESSEESANG UXD DESIGN. All rights reserved.</p>
+  </footer>
+  <script src="js/cases-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
