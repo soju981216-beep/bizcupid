@@ -9,7 +9,7 @@
 <body>
   <header class="admin-header">
     <a href="index.html" class="admin-brand"><img src="assets/logo.svg" alt="Brand Matching"></a>
-    <div><strong>제작 사례 관리</strong><span>로컬 관리자</span></div>
+    <div><strong>제작 사례 관리</strong><span>사내 네트워크 관리자</span></div>
     <a class="view-site" href="index.html#showcase" target="_blank">사이트 보기</a>
   </header>
 
@@ -17,7 +17,7 @@
     <section class="admin-intro">
       <p>SHOWCASE MANAGER</p>
       <h1>새 제작 사례를 등록하세요.</h1>
-      <span>저장한 사례는 메인페이지 목록과 유형 필터에 바로 반영됩니다.</span>
+      <span>같은 사내 네트워크의 담당자와 함께 사례를 관리할 수 있습니다. 저장 내용은 이 서버를 실행한 PC에 반영됩니다.</span>
       <div class="ftp-export-tools">
         <button id="ftp-export-button" type="button"><span aria-hidden="true">↓</span> FTP 업로드용 파일 만들기</button>
         <small id="ftp-export-message" role="status">사례 데이터와 업로드 썸네일을 ZIP으로 만듭니다.</small>
@@ -68,7 +68,16 @@
       <section class="list-panel">
         <div class="panel-heading"><h2>등록된 사례</h2><span id="case-count"></span></div>
         <div class="tag-manager">
-          <div><h3>유형 관리</h3><small>직접 만든 유형은 사용 중인 사례가 없을 때 삭제할 수 있습니다.</small></div>
+          <div><h3>유형 관리</h3><small>유형 이름은 언제든 수정할 수 있고, 직접 만든 유형은 사용 중인 사례가 없을 때 삭제할 수 있습니다.</small></div>
+          <form id="tag-rename-form" class="tag-rename-form">
+            <strong>유형 이름 수정</strong>
+            <div class="tag-rename-fields">
+              <label><span>수정할 유형</span><select id="tag-rename-select" required></select></label>
+              <label><span>변경할 이름</span><input id="tag-rename-input" type="text" maxlength="30" required placeholder="새 유형 이름"></label>
+              <button id="tag-rename-button" type="submit">이름 저장</button>
+            </div>
+            <small id="tag-rename-message" class="tag-rename-message" role="status"></small>
+          </form>
           <div id="admin-tag-list" class="admin-tag-list"></div>
         </div>
         <div id="admin-case-list" class="admin-case-list"></div>

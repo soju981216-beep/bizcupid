@@ -14,8 +14,9 @@
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
       <a href="index.html#about">서비스 소개</a><a href="index.html#showcase">제작 사례</a><a class="active" href="guide.html">제작 가이드</a>
+      <a class="mobile-admin-link" href="admin.html" data-admin-login>관리자 로그인</a>
     </nav>
-    <a class="contact-button" href="mailto:hello@example.com">문의하기</a>
+    <a class="contact-button" href="admin.html" data-admin-login>관리자 로그인</a>
   </header>
 
   <main class="guide-main">
@@ -119,6 +120,7 @@
   </main>
 
   <footer class="guide-footer"><a href="index.html">← Brand Matching 메인으로</a><p>LOCAL GUIDE · 화면 구성과 인터랙션 확인용</p></footer>
+  <script src="js/admin-link.js"></script>
   <script src="js/guide.js"></script>
 </body>
 </html>

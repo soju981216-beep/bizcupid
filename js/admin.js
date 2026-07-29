@@ -23,6 +23,11 @@ const formTitle = document.querySelector('#form-title');
 const list = document.querySelector('#admin-case-list');
 const count = document.querySelector('#case-count');
 const tagList = document.querySelector('#admin-tag-list');
+const tagRenameForm = document.querySelector('#tag-rename-form');
+const tagRenameSelect = document.querySelector('#tag-rename-select');
+const tagRenameInput = document.querySelector('#tag-rename-input');
+const tagRenameButton = document.querySelector('#tag-rename-button');
+const tagRenameMessage = document.querySelector('#tag-rename-message');
 const serverNotice = document.querySelector('#server-notice');
 const ftpExportButton = document.querySelector('#ftp-export-button');
 const ftpExportMessage = document.querySelector('#ftp-export-message');
@@ -41,6 +46,13 @@ function tagLabel(id) {
 function renderCategories(selected = '') {
   categorySelect.innerHTML = '<option value="">유형을 선택하세요</option>' + state.tags.map((tag) => `<option value="${escapeHtml(tag.id)}">${escapeHtml(tag.label)}</option>`).join('') + '<option value="__new__">+ 새 유형 추가</option>';
   categorySelect.value = selected;
+  syncNewTagField();
+}
+
+function syncNewTagField() {
+  const isNew = categorySelect.value === '__new__';
+  newTagField.hidden = !isNew;
+  newTagInput.required = isNew;
 }
 
 function renderList() {
@@ -61,6 +73,23 @@ function renderTags() {
     const title = usage ? `사용 중인 사례 ${usage}개를 먼저 삭제하거나 다른 유형으로 변경해주세요.` : '유형 삭제';
     return `<span class="admin-tag">${escapeHtml(tag.label)} <button type="button" data-delete-tag="${escapeHtml(tag.id)}" title="${escapeHtml(title)}" aria-label="${escapeHtml(tag.label)} 유형 삭제">×</button></span>`;
   }).join('');
+  renderTagRenameOptions();
+}
+
+function renderTagRenameOptions() {
+  const previousSelection = tagRenameSelect.value;
+  tagRenameSelect.innerHTML = state.tags.map((tag) => `<option value="${escapeHtml(tag.id)}">${escapeHtml(tag.label)}</option>`).join('');
+  tagRenameSelect.value = state.tags.some((tag) => tag.id === previousSelection)
+    ? previousSelection
+    : (state.tags[0]?.id || '');
+  syncTagRenameInput();
+  tagRenameButton.disabled = state.tags.length === 0;
+}
+
+function syncTagRenameInput() {
+  const selectedTag = state.tags.find((tag) => tag.id === tagRenameSelect.value);
+  tagRenameInput.value = selectedTag?.label || '';
+  tagRenameInput.disabled = !selectedTag;
 }
 
 function clamp(value, min, max) {
@@ -172,10 +201,54 @@ async function loadServerState() {
 }
 
 categorySelect.addEventListener('change', () => {
-  const isNew = categorySelect.value === '__new__';
-  newTagField.hidden = !isNew;
-  newTagInput.required = isNew;
-  if (isNew) newTagInput.focus();
+  syncNewTagField();
+  if (categorySelect.value === '__new__') newTagInput.focus();
+});
+
+tagRenameSelect.addEventListener('change', () => {
+  syncTagRenameInput();
+  tagRenameMessage.textContent = '';
+  tagRenameMessage.classList.remove('error');
+});
+
+tagRenameForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (location.protocol === 'file:') {
+    tagRenameMessage.textContent = '관리자페이지-실행.bat으로 관리자 페이지를 열어주세요.';
+    tagRenameMessage.classList.add('error');
+    return;
+  }
+  const tagId = tagRenameSelect.value;
+  const label = tagRenameInput.value.trim();
+  if (!tagId || !label) {
+    tagRenameMessage.textContent = '수정할 유형과 새 이름을 입력해주세요.';
+    tagRenameMessage.classList.add('error');
+    return;
+  }
+  tagRenameButton.disabled = true;
+  tagRenameMessage.textContent = '이름을 저장하는 중입니다...';
+  tagRenameMessage.classList.remove('error');
+  try {
+    const response = await fetch(`/api/tags/${encodeURIComponent(tagId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || '유형 이름을 수정하지 못했습니다.');
+    state = result;
+    renderCategories(categorySelect.value);
+    renderTags();
+    renderList();
+    tagRenameSelect.value = tagId;
+    syncTagRenameInput();
+    tagRenameMessage.textContent = '유형 이름을 수정했습니다.';
+  } catch (error) {
+    tagRenameMessage.textContent = error.message;
+    tagRenameMessage.classList.add('error');
+  } finally {
+    tagRenameButton.disabled = state.tags.length === 0;
+  }
 });
 
 thumbnailInput.addEventListener('change', () => {

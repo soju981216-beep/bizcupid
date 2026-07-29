@@ -7,6 +7,7 @@ bizcupid/
 # 로컬 실행 중 생성되는 임시 파일
 __pycache__/
 *.pyc
+.admin-password
 
 # 필요할 때만 만드는 전달용 압축 파일
 *.zip

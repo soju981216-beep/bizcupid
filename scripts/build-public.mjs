@@ -14,6 +14,7 @@ const publicFiles = [
   "css/guide.css",
   "js/script.js",
   "js/guide.js",
+  "js/admin-link.js",
   "js/cases-data.js",
 ];
 
@@ -47,4 +48,3 @@ for (const folder of publicFolders) {
 }
 
 console.log("공개용 사이트가 dist 폴더에 준비되었습니다.");
-
